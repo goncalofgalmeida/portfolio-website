@@ -49,14 +49,19 @@ const nameHtml = `${name.split(' ').map(escape).join('<br />')}<span>.</span>`
       {location.label}
     </a>
   </div>
-  <dl class="identity-meta">
-    {meta.map((item, i) => (
-      <div class="bento-wake bento-wake-up" style={`--wake-delay: ${i * 50}ms`}>
-        <dt>{item.label}</dt>
-        <dd>{item.value}</dd>
-      </div>
-    ))}
-  </dl>
+  {meta.length > 0 && (
+    <dl class="identity-meta">
+      {meta.map((item, i) => (
+        <div
+          class="bento-wake bento-wake-up"
+          style={`--wake-delay: ${i * 50}ms`}
+        >
+          <dt>{item.label}</dt>
+          <dd>{item.value}</dd>
+        </div>
+      ))}
+    </dl>
+  )}
 </BentoTile>
 
 <style>

@@ -19,7 +19,7 @@ export const IDENTITY = {
 export const NOW = {
   role: 'Full-stack engineer · Pixelmatters',
   learning: 'Go, through the Boot.dev backend developer path.',
-  exploring: ['AI agents', 'Go',],
+  exploring: ['AI agents', 'Go'],
   updated: 'December 2026',
 }
 
