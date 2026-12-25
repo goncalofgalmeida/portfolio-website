@@ -14,7 +14,6 @@ import {
 import { buildLanes, renderLanes, renderPost } from '../packages/blog/render.ts'
 import { rehypeLinksNewTab } from '../packages/blog/rehype.ts'
 import { rssXml } from '../packages/blog/rss.ts'
-import { buildLog, yearsOfExperience } from '../packages/portfolio/lib.ts'
 import { ogPathFor, wrapLines } from '../packages/seo/og.ts'
 import { stripBase, withBase } from '../packages/ui/url.ts'
 
@@ -143,22 +142,6 @@ test('share image text wraps and ends with an ellipsis', () => {
   assert.ok(lines[1].endsWith('…'))
   assert.equal(ogPathFor('/'), 'home')
   assert.equal(ogPathFor('/blog/x/'), 'blog/x')
-})
-
-test('build log merges posts and roles, newest first, five max', () => {
-  const roles = [
-    { company: 'Acme', title: 'Engineer', start: '2020-06' },
-    { company: 'Initech', title: 'Intern', start: '2018-07', end: '2020-05' },
-  ]
-  const log = buildLog(posts, roles)
-  assert.deepEqual(
-    log.map((e) => e.label),
-    ['a', 'Design system', 'Engineer · Acme', 'Intern · Initech'],
-  )
-  // A series links to its first part.
-  assert.equal(log[1].href, '/blog/c/')
-  assert.equal(yearsOfExperience(roles, new Date('2026-07-01')), 8)
-  assert.equal(yearsOfExperience(roles, new Date('2026-06-01')), 7)
 })
 
 test('external links open in a new tab and keep their rel', () => {

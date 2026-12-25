@@ -45,24 +45,6 @@
   }
 }
 
-@keyframes dash-flow {
-  to {
-    stroke-dashoffset: -24;
-  }
-}
-
-@keyframes signal-travel {
-  0%,
-  100% {
-    opacity: 0.35;
-    transform: scale(0.85);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.15);
-  }
-}
-
 @keyframes tag-cycle {
   0%,
   100% {
@@ -84,25 +66,6 @@
   }
   to {
     transform: rotate(360deg);
-  }
-}
-
-@keyframes node-pulse {
-  0%,
-  100% {
-    stroke-opacity: 0.35;
-  }
-  50% {
-    stroke-opacity: 0.9;
-  }
-}
-
-@keyframes marquee-y {
-  from {
-    transform: translateY(0);
-  }
-  to {
-    transform: translateY(-50%);
   }
 }
 
@@ -231,32 +194,6 @@
     transform-origin: center;
   }
 
-  .anim-dash {
-    stroke-dasharray: 4 4;
-    animation: dash-flow 2.4s linear infinite;
-  }
-
-  .anim-signal {
-    animation: signal-travel 3.2s ease-in-out infinite;
-    transform-origin: center;
-  }
-
-  .anim-node {
-    animation: node-pulse 2.8s ease-in-out infinite;
-  }
-
-  .anim-node-delay-1 {
-    animation-delay: 0.6s;
-  }
-
-  .anim-node-delay-2 {
-    animation-delay: 1.2s;
-  }
-
-  .anim-node-delay-3 {
-    animation-delay: 1.8s;
-  }
-
   .anim-tag {
     animation: tag-cycle 4.5s ease-in-out infinite;
   }
@@ -273,10 +210,6 @@
     animation: float-y 4.5s ease-in-out infinite;
   }
 
-  .anim-marquee-y {
-    animation: marquee-y 18s linear infinite;
-  }
-
   .bento-tile:hover .anim-spin-slow {
     animation-duration: 12s;
   }
@@ -285,24 +218,8 @@
     animation-duration: 18s;
   }
 
-  .bento-tile:hover .anim-dash {
-    animation-duration: 1.2s;
-  }
-
-  .bento-tile:hover .anim-signal {
-    animation-duration: 1.6s;
-  }
-
-  .bento-tile:hover .anim-node {
-    animation-duration: 1.4s;
-  }
-
   .bento-tile:hover .anim-tag {
     animation-duration: 2.2s;
-  }
-
-  .bento-tile:hover .anim-marquee-y {
-    animation-duration: 9s;
   }
 
   .bento-tile:hover .anim-breathe {
@@ -352,16 +269,6 @@
   .bento-tile:hover .bento-wake-fade,
   .group:hover .bento-wake-fade {
     opacity: 1;
-  }
-
-  .bento-wake-mark {
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .bento-tile:hover .bento-wake-mark,
-  .group:hover .bento-wake-mark {
-    opacity: 0.12;
   }
 
   .bento-wake-title {
@@ -415,18 +322,13 @@
   .anim-float,
   .anim-spin-slow,
   .anim-spin-slower,
-  .anim-dash,
-  .anim-signal,
-  .anim-node,
   .anim-tag,
   .anim-icon-float,
-  .anim-marquee-y,
   .bento-tile,
   .bento-wake,
   .bento-wake-up,
   .bento-wake-x,
   .bento-wake-fade,
-  .bento-wake-mark,
   .bento-wake-title,
   .bento-wake-label,
   .bento-wake-cell {
@@ -436,7 +338,6 @@
     letter-spacing: inherit !important;
   }
 
-  .bento-wake-mark,
   .bento-wake-fade {
     opacity: 1 !important;
   }
