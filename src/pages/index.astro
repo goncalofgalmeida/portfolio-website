@@ -1,0 +1,77 @@
+---
+import { getCollection } from 'astro:content'
+import {
+  formatPostDate,
+  formatReadingTime,
+  getFeaturedJournal,
+  isListedPost,
+  toBlogPostSummary,
+} from '@terrazzo/blog'
+import {
+  ContactTile,
+  IdentityTile,
+  LifeTile,
+  NotesTile,
+  NowTile,
+  StackTile,
+} from '@terrazzo/portfolio'
+import CareerTile from '../components/CareerTile.astro'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { PAGES, SITE } from '../config.ts'
+import { CONTACT, IDENTITY, LIFE, NOW, STACK } from '../data/home.ts'
+
+const posts = (await getCollection('blog', isListedPost))
+  .map(toBlogPostSummary)
+  .sort((a, b) => b.pubDate.localeCompare(a.pubDate))
+const latest = getFeaturedJournal(posts)
+---
+
+<BaseLayout title={SITE.title} description={SITE.description}>
+  <main class="relative mx-auto w-full max-w-6xl px-3 py-4 sm:px-4 sm:py-6 md:px-6 lg:py-8">
+    <div class="bento-grid home-bento">
+      <IdentityTile {...IDENTITY} />
+      <NowTile {...NOW} />
+      <CareerTile />
+      {latest && (
+        <NotesTile
+          eyebrow={PAGES.blog.title}
+          title={latest.title}
+          description={latest.description}
+          href={latest.href}
+          tags={latest.tags}
+          meta={`${formatPostDate(latest.pubDate)} · ${formatReadingTime(latest.readingTime)}`}
+          action={latest.isSeries ? 'Read series' : 'Read post'}
+        />
+      )}
+      <StackTile
+        items={STACK}
+        caption="The tools I use at work and in study."
+      />
+      <LifeTile {...LIFE} />
+      <ContactTile {...CONTACT} />
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .home-bento {
+    gap: 16px;
+  }
+  .home-bento :global(.now-tile) {
+    background: hsl(var(--secondary) / 0.55);
+  }
+  @media (min-width: 1024px) {
+    .home-bento :global([data-tile='notes']) {
+      order: 4;
+      grid-column: span 12;
+    }
+    .home-bento :global([data-tile='stack']) {
+      order: 5;
+      grid-column: span 5;
+    }
+    .home-bento :global([data-tile='life']) {
+      order: 6;
+      grid-column: span 7;
+    }
+  }
+</style>

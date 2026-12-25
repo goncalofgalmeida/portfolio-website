@@ -1,0 +1,12 @@
+{
+  "name": "Gonçalo Almeida",
+  "short_name": "Gonçalo",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ],
+  "theme_color": "#b38af5",
+  "background_color": "#0c0b0e",
+  "start_url": ".",
+  "display": "standalone"
+}

@@ -1,0 +1,233 @@
+---
+/** Full career timeline: one expandable row per organisation. */
+import CareerBar from './CareerBar.astro'
+import { CAREER } from '../data/career.ts'
+import { careerYears, entrySpan, formatPeriod } from '../lib/career.ts'
+
+const years = careerYears(CAREER)
+const labels = Array.from(
+  { length: years.to - years.from },
+  (_, i) => years.from + i,
+)
+---
+
+<div class="timeline">
+  <div class="row head" aria-hidden="true">
+    <span class="legend">
+      <span class="key work"></span> Work
+      <span class="key study"></span> Study
+      <span class="key now"></span> Now
+    </span>
+    <span class="labels">
+      {labels.map((year) => (
+        <span>
+          <span class="century">{String(year).slice(0, 2)}</span>
+          {String(year).slice(2)}
+        </span>
+      ))}
+    </span>
+  </div>
+  {CAREER.map((entry, i) => {
+    const span = entrySpan(entry)
+    return (
+      <details name="career" open={i === 0}>
+        <summary>
+          <span class="row">
+            <span class="name">
+              <svg class="marker" viewBox="0 0 12 12" aria-hidden="true">
+                <path d="M4 2l4 4-4 4" />
+              </svg>
+              <span>
+                <strong>{entry.name}</strong>
+                <span class="title">
+                  {entry.roles.length === 1
+                    ? entry.roles[0].title
+                    : `${entry.roles.length} courses`}
+                </span>
+              </span>
+            </span>
+            <CareerBar span={span} years={years} kind={entry.kind} />
+          </span>
+          {entry.roles.length > 1 &&
+            entry.roles.map((role) => (
+              <span class="row nested">
+                <span class="title">{role.title}</span>
+                <CareerBar span={role} years={years} kind={entry.kind} thin />
+              </span>
+            ))}
+        </summary>
+        <div class="detail">
+          <p class="facts">
+            {formatPeriod(span)} · {entry.place}
+            {entry.url && (
+              <>
+                {' · '}
+                <a
+                  class="link-underline"
+                  href={entry.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Website
+                </a>
+              </>
+            )}
+          </p>
+          {entry.points && (
+            <ul class="points">
+              {entry.points.map((point) => (
+                <li>{point}</li>
+              ))}
+            </ul>
+          )}
+          {entry.skills && (
+            <ul class="skills" aria-label="Technologies">
+              {entry.skills.map((skill) => (
+                <li>{skill}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </details>
+    )
+  })}
+</div>
+
+<style>
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: center;
+    gap: 0.5rem 1.5rem;
+    padding: 0.75rem 0.5rem;
+  }
+  .head,
+  details {
+    border-bottom: 1px solid hsl(var(--border));
+  }
+  .legend,
+  .labels {
+    display: flex;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: hsl(var(--muted-foreground));
+  }
+  .legend {
+    gap: 0.375rem;
+  }
+  .key {
+    width: 0.875rem;
+    height: 0.625rem;
+    border: 1px solid hsl(var(--foreground) / 0.75);
+    border-radius: 0.1875rem;
+  }
+  .key + .key,
+  .key:not(:first-child) {
+    margin-left: 0.75rem;
+  }
+  .key.work {
+    background: hsl(var(--foreground) / 0.75);
+  }
+  .key.now {
+    border-color: hsl(var(--primary));
+    background: hsl(var(--primary));
+  }
+  .labels > span {
+    flex: 1;
+    display: flex;
+  }
+  summary {
+    display: block;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:hover {
+    background: hsl(var(--muted) / 0.5);
+  }
+  summary:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+  .name {
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+  }
+  .name strong {
+    display: block;
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+  .marker {
+    flex: none;
+    width: 0.75rem;
+    height: 0.75rem;
+    fill: none;
+    stroke: hsl(var(--muted-foreground));
+    stroke-width: 1.5;
+    transition: transform 0.2s ease;
+  }
+  details[open] .marker {
+    transform: rotate(90deg);
+  }
+  .title {
+    font-size: 0.9375rem;
+    color: hsl(var(--muted-foreground));
+  }
+  .nested {
+    padding-top: 0;
+  }
+  .nested .title,
+  .detail {
+    padding-left: 1.5rem;
+  }
+  .detail {
+    max-width: 44rem;
+    margin-left: 0.5rem;
+    padding-bottom: 1.5rem;
+    line-height: 1.7;
+  }
+  .facts {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: hsl(var(--muted-foreground));
+  }
+  .points {
+    margin-top: 0.75rem;
+    padding-left: 1.125rem;
+    list-style: disc;
+  }
+  .skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    margin-top: 1rem;
+  }
+  .skills li {
+    padding: 0.125rem 0.5rem;
+    border: 1px solid hsl(var(--border));
+    border-radius: 0.375rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: hsl(var(--muted-foreground));
+  }
+  @media (max-width: 767px) {
+    .row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 479px) {
+    .century {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marker {
+      transition: none;
+    }
+  }
+</style>
