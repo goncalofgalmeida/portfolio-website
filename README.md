@@ -1,26 +1,29 @@
-# Portfolio Website
-Live at [goncaloalmeida.pt](https://goncaloalmeida.pt/).
+# Portfolio website
 
-Personal portfolio website built with Hugo and deployed to GitHub Pages.
+Personal website of Gonçalo Almeida, live at [goncaloalmeida.pt](https://goncaloalmeida.pt/).
 
-## Stack
-
-- **[Hugo](https://gohugo.io/)** — static site generator
-- **[minimal-black](https://gitlab.com/jimchr12/hugo-minimal-black)** — theme (git submodule)
-- **[GitHub Pages](https://pages.github.com/)** — hosting, deployed with GitHub Actions
+Built with [Astro](https://astro.build/) on the [Terrazzo](https://github.com/trivedi-vatsal/astro-terrazzo) theme. The career timeline is based on [Structural](https://github.com/arpitflex/astro-structural). Both licences are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Development
 
-Clone with submodules:
+You need Node 22.23.4 or later and pnpm.
+
 ```bash
-git clone --recurse-submodules https://github.com/goncalofgalmeida/portfolio-website
+pnpm install
+pnpm dev
 ```
 
-Run locally:
-```bash
-hugo server -D
-```
+Before you push, run `pnpm check` and `pnpm test`.
+
+## Where things are
+
+- `src/config.ts`: name, links, menu and page titles
+- `src/data/home.ts`: home page tiles
+- `src/data/career.ts`: jobs and courses in the career timeline
+- `src/data/about.ts`: About page
+- `src/content/blog/`: blog posts. The blog appears in the menu once there is a published post.
+- `packages/ui/styles.css`: colours. Purple is the default. Add `data-palette="green"` to the `<html>` element for green.
 
 ## Deployment
 
-Every push to `main` runs [`.github/workflows/hugo.yml`](.github/workflows/hugo.yml), which builds the site and deploys it to GitHub Pages.
+Every push to `main` runs [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which builds the site and deploys it to GitHub Pages.

@@ -1,0 +1,97 @@
+---
+/** Compact career timeline for the home page: featured entries, one row per role. */
+import { BentoTile } from '@terrazzo/portfolio'
+import CareerBar from './CareerBar.astro'
+import { CAREER } from '../data/career.ts'
+import { careerYears, formatPeriod } from '../lib/career.ts'
+
+const years = careerYears(CAREER)
+const labels = Array.from(
+  { length: years.to - years.from },
+  (_, i) => years.from + i,
+)
+const rows = CAREER.filter((entry) => entry.featured).flatMap((entry) =>
+  entry.roles.map((role) => ({ entry, role })),
+)
+---
+
+<BentoTile
+  tile="career"
+  href="/career/"
+  class="career-tile order-3 col-span-1 p-5 sm:col-span-2 sm:p-6 lg:col-span-12"
+  delay={100}
+>
+  <div class="row years">
+    <h2 class="text-base font-semibold tracking-tight">Career</h2>
+    <span class="labels" aria-hidden="true">
+      {labels.map((year) => (
+        <span>
+          <span class="century">{String(year).slice(0, 2)}</span>
+          {String(year).slice(2)}
+        </span>
+      ))}
+    </span>
+  </div>
+  <ul>
+    {rows.map(({ entry, role }) => (
+      <li class="row">
+        <span class="name">
+          <strong>{entry.name}</strong>
+          <span>{role.title}</span>
+          <span class="sr-only">{formatPeriod(role)}</span>
+        </span>
+        <CareerBar span={role} years={years} kind={entry.kind} />
+      </li>
+    ))}
+  </ul>
+  <span class="bento-arrow mt-5">
+    Full timeline <span aria-hidden="true">→</span>
+  </span>
+</BentoTile>
+
+<style>
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: center;
+    gap: 0.5rem 1.5rem;
+    padding-block: 0.625rem;
+    border-bottom: 1px solid hsl(var(--border));
+  }
+  .years {
+    padding-top: 0;
+  }
+  .labels {
+    display: flex;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: hsl(var(--muted-foreground));
+  }
+  .labels > span {
+    flex: 1;
+    display: flex;
+  }
+  .name {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.625rem;
+    align-items: baseline;
+    font-size: 0.875rem;
+    color: hsl(var(--muted-foreground));
+  }
+  .name strong {
+    font-weight: 500;
+    font-size: 1rem;
+    color: hsl(var(--foreground));
+  }
+  @media (max-width: 767px) {
+    .row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 479px) {
+    .century {
+      display: none;
+    }
+  }
+</style>

@@ -1,8 +1,45 @@
+# Build output
+dist/
+
+# Astro
+.astro/
+
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment variables
 .env
+.env.*
+!.env.example
 
-# IDE
+# Deployment
+.vercel/
+.netlify/
+
+# Caches
+.cache/
+.prettiercache
+*.tsbuildinfo
+
+# Testing
+coverage/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor swap files
+*.swp
+*.swo
+*~
+
 .idea
-
-# Hugo
-public/
-.hugo_build.lock
