@@ -16,6 +16,7 @@ theme = "minimal-black"
 
 [params]
   brand = "Gonçalo Almeida"
+  themeGit = "https://gitlab.com/jimchr12/hugo-minimal-black"
   description = "Software engineer. These are my projects."
 
   # Favicon - Place your favicon files in /static/ directory
@@ -23,9 +24,8 @@ theme = "minimal-black"
   favicon = "icons/favicon.svg"
   appleTouchIcon = "apple-touch-icon.png"
 
-  # Project and blog intro text
+  # Project intro text
   projectsIntro = "A selection of things I’ve been building and working on."
-  blogIntro = "A collection of thoughts and rants."
 
   # Web App Manifest Configuration (PWA support)
   [params.manifest]
@@ -47,16 +47,11 @@ theme = "minimal-black"
 
   # Home Page Configuration
   [params.home]
-    sections = ["hero", "now", "tech-marquee", "projects", "posts"]
-    showNowSection = false
+    sections = ["hero", "tech-marquee", "projects"]
     showFeaturedProjects = true
-    showLatestPosts = true
     featuredProjectsLimit = 3
-    latestPostsLimit = 3
     projectsTitle = "Selected Work"
     projectsSubtitle = ""
-    blogTitle = "Latest Writing"
-    blogSubtitle = ""
     techMarqueeLabel = "Experienced In"
 
     # Technology Stack Display
@@ -121,21 +116,13 @@ theme = "minimal-black"
     available = false
     availableLabel = "Available for work"
 
-    nowLabel = "Quick Facts"
-    nowIntro = "Right now I'm mainly:"
-    now = [
-      "Bullet point #1",
-      "Bullet point #2",
-      "Bullet point #3"
-    ]
-
     [params.hero.primary]
       label = "View Projects"
       href = "/projects/"
 
     [params.hero.secondary]
-      label = "Read the Blog"
-      href = "/blog/"
+      label = "About Me"
+      href = "/about/"
 
   # Icon Libraries
   [params.icons]
@@ -209,15 +196,6 @@ theme = "minimal-black"
     identifier = "projects"
     [menu.main.params]
       icon = "fa-regular fa-folder-open"
-
-  [[menu.main]]
-    name = "Blog"
-    pageRef = "blog"
-    url = "/blog/"
-    weight = 4
-    identifier = "blog"
-    [menu.main.params]
-      icon = "fa-regular fa-note-sticky"
 
 # Markup Configuration
 [markup]
