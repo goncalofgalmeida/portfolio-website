@@ -5,7 +5,7 @@ title = 'Op Tic Tac Toe'
 description = "A modern, visually appealing implementation of the classic Tic Tac Toe game with additional features and optimizations that make it stand out."
 github = "https://github.com/goncalofgalmeida/op-tic-tac-toe"
 demo = "https://goncalofgalmeida.github.io/op-tic-tac-toe/"
-tags = ["react", "typescript"]
+tags = ["javascript", "html", "css"]
 featured = true
 +++
 
@@ -20,9 +20,6 @@ featured = true
 - Local multiplayer mode
 - Win detection and game state management
 - Game reset functionality
-
-## Live Demo
-
 
 ## How to Play (and rule differences)
 

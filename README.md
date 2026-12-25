@@ -1,15 +1,13 @@
 # Portfolio Website
 Live at [goncaloalmeida.pt](https://goncaloalmeida.pt/).
 
-Personal portfolio website built with Hugo, served via Caddy, and deployed on a self-hosted Mac Mini using Docker and Cloudflare Tunnel.
+Personal portfolio website built with Hugo and deployed to GitHub Pages.
 
 ## Stack
 
 - **[Hugo](https://gohugo.io/)** — static site generator
 - **[minimal-black](https://gitlab.com/jimchr12/hugo-minimal-black)** — theme (git submodule)
-- **[Caddy](https://caddyserver.com/)** — web server
-- **[Docker](https://www.docker.com/)** — containerised build and serve
-- **[Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/)** — exposes the site without opening ports (managed separately in [homelab](https://github.com/goncalofgalmeida/homelab))
+- **[GitHub Pages](https://pages.github.com/)** — hosting, deployed with GitHub Actions
 
 ## Development
 
@@ -25,9 +23,4 @@ hugo server -D
 
 ## Deployment
 
-The site is built and served via Docker:
-```bash
-docker compose up -d --build
-```
-
-The container joins an external `web` Docker network managed by the homelab stack, which handles routing and the Cloudflare Tunnel.
+Every push to `main` runs [`.github/workflows/hugo.yml`](.github/workflows/hugo.yml), which builds the site and deploys it to GitHub Pages.
