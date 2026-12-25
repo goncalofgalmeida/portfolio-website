@@ -14,11 +14,12 @@ import {
   NotesTile,
   NowTile,
   StackTile,
+  ToolsTile,
 } from '@terrazzo/portfolio'
 import CareerTile from '../components/CareerTile.astro'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import { PAGES, SITE } from '../config.ts'
-import { CONTACT, IDENTITY, LIFE, NOW, STACK } from '../data/home.ts'
+import { CONTACT, IDENTITY, LIFE, NOW, STACK, TOOLS } from '../data/home.ts'
 
 const posts = (await getCollection('blog', isListedPost))
   .map(toBlogPostSummary)
@@ -47,6 +48,7 @@ const latest = getFeaturedJournal(posts)
         items={STACK}
         caption="The tools I use at work and in study."
       />
+      {TOOLS.tools.length > 0 && <ToolsTile {...TOOLS} />}
       <LifeTile {...LIFE} />
       <ContactTile {...CONTACT} />
     </div>
@@ -72,6 +74,15 @@ const latest = getFeaturedJournal(posts)
     .home-bento :global([data-tile='life']) {
       order: 6;
       grid-column: span 7;
+    }
+    .home-bento :global([data-tile='tools']) {
+      order: 6;
+    }
+    .home-bento:has(:global([data-tile='tools']))
+      :global(
+        :is([data-tile='stack'], [data-tile='tools'], [data-tile='life'])
+      ) {
+      grid-column: span 4;
     }
   }
 </style>

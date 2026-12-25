@@ -2,7 +2,6 @@
 import { withBase } from '@terrazzo/ui'
 import { Button } from '@terrazzo/ui'
 import BaseLayout from '../layouts/BaseLayout.astro'
-import { INTRO } from '../data/about.ts'
 ---
 
 <BaseLayout
@@ -12,16 +11,6 @@ import { INTRO } from '../data/about.ts'
 >
   <main class="flex min-h-[calc(100dvh-8rem)] w-full flex-auto items-center justify-center">
     <div class="flex flex-col items-center justify-center px-8">
-      <figure class="portrait-frame mb-8 size-64 p-4">
-        <img
-          src={withBase(INTRO.portrait)}
-          alt=""
-          width="256"
-          height="256"
-          decoding="async"
-          class="portrait-ink size-full object-contain"
-        />
-      </figure>
       <p class="text-muted-foreground font-mono text-sm tabular-nums">404</p>
       <h1 class="mt-2 text-4xl font-semibold tracking-tight lg:text-5xl">
         Page not found
