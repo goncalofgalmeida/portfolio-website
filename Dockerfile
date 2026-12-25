@@ -1,8 +1,9 @@
-FROM hugomods/hugo:0.157.0 AS builder
+FROM node:22-alpine AS builder
 WORKDIR /site
+RUN npm install -g pnpm@11.15.1
 COPY . .
-RUN hugo --minify
+RUN pnpm install --frozen-lockfile && pnpm build
 
 FROM caddy:alpine
-COPY --from=builder /site/public /usr/share/caddy
+COPY --from=builder /site/dist /usr/share/caddy
 COPY Caddyfile /etc/caddy/Caddyfile

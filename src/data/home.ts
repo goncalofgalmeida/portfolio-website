@@ -35,6 +35,13 @@ export const STACK = [
   { name: 'Docker', useCases: ['Boot.dev backend path'] },
 ]
 
+/** The tile stays hidden while `tools` is empty. */
+export const TOOLS: { title: string; description: string; tools: string[] } = {
+  title: 'Current rotation',
+  description: 'Apps I use every day.',
+  tools: [],
+}
+
 export const LIFE = {
   title: 'Life outside work',
   interests: [

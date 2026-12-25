@@ -22,7 +22,7 @@ Before you push, run `pnpm check` and `pnpm test`.
 - `src/data/career.ts`: jobs and courses in the career timeline
 - `src/data/about.ts`: About page
 - `src/content/blog/`: blog posts. The blog appears in the menu once there is a published post.
-- `packages/ui/styles.css`: colours. Purple is the default. Add `data-palette="green"` to the `<html>` element for green.
+- `packages/ui/styles.css`: colours.
 
 ## Deployment
 
