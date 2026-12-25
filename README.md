@@ -18,7 +18,7 @@ Before you push, run `pnpm check` and `pnpm test`.
 ## Where things are
 
 - `src/config.ts`: name, links, menu and page titles
-- `src/data/home.ts`: home page tiles
+- `src/data/home.ts`: home page tiles. App and technology icons use the names on [simpleicons.org](https://simpleicons.org/).
 - `src/data/career.ts`: jobs and courses in the career timeline
 - `src/data/about.ts`: About page
 - `src/content/blog/`: blog posts. The blog appears in the menu once there is a published post.

@@ -1,22 +1,26 @@
 ---
-import { brands } from './brands.ts'
+import { findBrand } from './brands.ts'
 
 interface Props {
   name: string
   class?: string
-  /** Use the brand's own color instead of currentColor. */
+  /** Use the brand's own color instead of currentColor, unless it is near black. */
   colored?: boolean
 }
 
 const { name, class: className = 'size-full', colored = false } = Astro.props
-const brand = brands[name]
+const brand = findBrand(name)
+
+if (!brand) {
+  console.warn(`No icon named "${name}" on simpleicons.org; showing a letter.`)
+}
 ---
 
 {brand ? (
   <svg
     class={className}
     viewBox="0 0 24 24"
-    fill={colored ? brand.hex : 'currentColor'}
+    fill={(colored && brand.hex) || 'currentColor'}
     aria-hidden="true"
   >
     <path d={brand.path} />
