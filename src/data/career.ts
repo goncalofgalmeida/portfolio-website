@@ -33,7 +33,13 @@ export const CAREER: CareerEntry[] = [
     place: 'Porto',
     kind: 'work',
     featured: true,
-    skills: ['AngularJS', 'Ruby on Rails', 'Node.js'],
+    skills: [
+      'TypeScript',
+      'Ruby on Rails',
+      'AngularJS',
+      'Docker',
+      'Kubernetes',
+    ],
     roles: [{ title: 'Full-Stack Engineer', start: '2025-07' }],
   },
   {
