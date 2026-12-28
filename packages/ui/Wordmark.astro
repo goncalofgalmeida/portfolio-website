@@ -1,0 +1,30 @@
+---
+/** Oversized name, cut off at the bottom edge. Decorative only. */
+interface Props {
+  text: string
+  /** SVG viewBox width; widen it for long text. */
+  width?: number
+  /** SVG viewBox height, also the font size. */
+  height?: number
+}
+
+const { text, width = 1200, height = 300 } = Astro.props
+---
+
+<div class="size-full overflow-hidden" aria-hidden="true">
+  <svg
+    class="size-full translate-y-[37.5%] select-none"
+    viewBox={`0 0 ${width} ${height}`}
+  >
+    <text
+      x="50%"
+      y="50%"
+      text-anchor="middle"
+      dominant-baseline="central"
+      fill="currentColor"
+      style={`font-family: Helvetica, Arial, sans-serif; font-size: ${height}px; font-weight: bold`}
+    >
+      {text}
+    </text>
+  </svg>
+</div>
