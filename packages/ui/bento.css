@@ -262,15 +262,6 @@
     transform: translateX(4px);
   }
 
-  .bento-wake-fade {
-    opacity: 0.55;
-  }
-
-  .bento-tile:hover .bento-wake-fade,
-  .group:hover .bento-wake-fade {
-    opacity: 1;
-  }
-
   .bento-wake-title {
     letter-spacing: -0.02em;
   }
@@ -328,7 +319,6 @@
   .bento-wake,
   .bento-wake-up,
   .bento-wake-x,
-  .bento-wake-fade,
   .bento-wake-title,
   .bento-wake-label,
   .bento-wake-cell {
@@ -336,10 +326,6 @@
     transition: none !important;
     transform: none !important;
     letter-spacing: inherit !important;
-  }
-
-  .bento-wake-fade {
-    opacity: 1 !important;
   }
 
   .bento-tile:hover {
