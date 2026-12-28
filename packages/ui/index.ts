@@ -1,7 +1,7 @@
 export { default as BrandIcon } from './BrandIcon.astro'
 export { default as Button } from './Button.astro'
 export { default as Container } from './Container.astro'
-export { default as FluidText } from './FluidText.astro'
+export { default as Wordmark } from './Wordmark.astro'
 export { default as Icon } from './Icon.astro'
 export { default as ThemeScript } from './ThemeScript.astro'
 export { default as ThemeToggle } from './ThemeToggle.astro'
