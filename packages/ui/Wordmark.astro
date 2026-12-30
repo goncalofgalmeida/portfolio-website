@@ -1,5 +1,9 @@
 ---
-/** Oversized name, cut off at the bottom edge. Decorative only. */
+/**
+ * Oversized name, cut off at the bottom edge. Scrolling on at the end of the
+ * page pulls it up until all of it shows; letting go drops it back.
+ * Decorative only.
+ */
 interface Props {
   text: string
   /** SVG viewBox width; widen it for long text. */
@@ -11,11 +15,8 @@ interface Props {
 const { text, width = 1200, height = 300 } = Astro.props
 ---
 
-<div class="size-full overflow-hidden" aria-hidden="true">
-  <svg
-    class="size-full translate-y-[37.5%] select-none"
-    viewBox={`0 0 ${width} ${height}`}
-  >
+<word-mark class="block size-full overflow-hidden" aria-hidden="true">
+  <svg class="size-full select-none" viewBox={`0 0 ${width} ${height}`}>
     <text
       x="50%"
       y="50%"
@@ -27,4 +28,104 @@ const { text, width = 1200, height = 300 } = Astro.props
       {text}
     </text>
   </svg>
-</div>
+</word-mark>
+
+<script>
+  /** Pixels of pulling that show the whole name. */
+  const FULL_PULL = 140
+  /** A wheel has no "let go" event, so a pause this long counts as one. */
+  const WHEEL_RELEASE_MS = 400
+
+  class WordMark extends HTMLElement {
+    #listeners?: AbortController
+    #visible?: IntersectionObserver
+
+    connectedCallback() {
+      this.#listeners = new AbortController()
+      const options = { passive: true, signal: this.#listeners.signal }
+      const root = document.documentElement
+
+      // The browser's own bounce would lift the cut edge off the screen edge, so
+      // it is off while the name is in view. Pull to refresh still works above.
+      this.#visible = new IntersectionObserver(([entry]) =>
+        root.toggleAttribute('data-wordmark-visible', entry.isIntersecting),
+      )
+      this.#visible.observe(this)
+
+      const atPageEnd = () =>
+        scrollY + innerHeight >= root.scrollHeight - 2 && scrollY > 0
+      const pullTo = (pixels: number) => {
+        const part = Math.min(Math.max(pixels / FULL_PULL, 0), 1)
+        this.toggleAttribute('data-pulling', part > 0)
+        // Ease out, so the name resists more the further it comes up.
+        this.style.setProperty('--pull', String(1 - (1 - part) ** 2))
+      }
+
+      let touchStart: number | undefined
+      const letGo = () => {
+        touchStart = undefined
+        pullTo(0)
+      }
+      addEventListener(
+        'touchmove',
+        ({ touches }) => {
+          if (touches.length > 1 || !atPageEnd()) return letGo()
+          touchStart ??= touches[0].clientY
+          pullTo(touchStart - touches[0].clientY)
+        },
+        options,
+      )
+      addEventListener('touchend', letGo, options)
+      addEventListener('touchcancel', letGo, options)
+
+      let wheelPull = 0
+      let release = 0
+      const letGoOfWheel = () => {
+        wheelPull = 0
+        pullTo(0)
+      }
+      addEventListener(
+        'wheel',
+        (event) => {
+          if (event.ctrlKey) return
+          clearTimeout(release)
+          if (event.deltaY < 0 || !atPageEnd()) return letGoOfWheel()
+          const pixels =
+            event.deltaMode === WheelEvent.DOM_DELTA_LINE
+              ? event.deltaY * 16
+              : event.deltaY
+          wheelPull = Math.min(wheelPull + pixels, FULL_PULL)
+          pullTo(wheelPull)
+          release = window.setTimeout(letGoOfWheel, WHEEL_RELEASE_MS)
+        },
+        options,
+      )
+    }
+
+    disconnectedCallback() {
+      this.#listeners?.abort()
+      this.#visible?.disconnect()
+      document.documentElement.removeAttribute('data-wordmark-visible')
+    }
+  }
+  customElements.define('word-mark', WordMark)
+</script>
+
+<style>
+  svg {
+    transform: translateY(calc(37.5% * (1 - var(--pull, 0))));
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  [data-pulling] svg {
+    transition-duration: 0.12s;
+  }
+  :global(html[data-wordmark-visible]) {
+    overscroll-behavior-y: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    svg,
+    [data-pulling] svg {
+      transition: none;
+    }
+  }
+</style>
