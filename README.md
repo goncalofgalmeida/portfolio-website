@@ -30,4 +30,4 @@ Every push to `main` runs [`.github/workflows/deploy.yml`](.github/workflows/dep
 
 ## Previews
 
-Cloudflare Workers Builds builds every branch except `main` and posts a preview link on its pull request. The link stays the same as you push more commits. Previews are public, but search engines are told not to index them. The settings are in [`wrangler.jsonc`](wrangler.jsonc).
+Cloudflare Workers Builds builds every branch except `main` and posts a preview link on its pull request. The link stays the same as you push more commits. The settings are in [`wrangler.jsonc`](wrangler.jsonc).
