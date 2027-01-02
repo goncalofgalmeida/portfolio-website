@@ -27,3 +27,7 @@ Before you push, run `pnpm check` and `pnpm test`.
 ## Deployment
 
 Every push to `main` runs [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which builds the site and deploys it to GitHub Pages.
+
+## Previews
+
+Cloudflare Workers Builds builds every branch except `main` and posts a preview link on its pull request. The link stays the same as you push more commits. Previews are public, but search engines are told not to index them. The settings are in [`wrangler.jsonc`](wrangler.jsonc).
